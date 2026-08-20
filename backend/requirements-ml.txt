@@ -1,0 +1,19 @@
+# Optional heavyweight ML stack.
+#
+# The system runs fully without these: the lite TF-IDF+SVD encoder, the
+# sklearn severity classifier and the NumPy vector search cover every code
+# path. Install these to switch on the models the report specifies.
+#
+#   pip install -r backend/requirements-ml.txt
+#   then set ENCODER_BACKEND=transformer in .env
+#
+# Download size is roughly 2.5 GB (torch) + 80 MB (MiniLM) + 500 MB (CodeBERT).
+
+torch==2.5.1
+transformers==4.47.1
+sentence-transformers==3.3.1
+accelerate==1.2.1
+faiss-cpu==1.9.0
+hdbscan==0.8.40
+umap-learn==0.5.7
+datasets==3.2.0

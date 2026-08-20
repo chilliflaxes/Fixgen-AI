@@ -1,0 +1,35 @@
+# ---- core API -------------------------------------------------------------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+email-validator==2.2.0
+
+# ---- database -------------------------------------------------------------
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10          # only needed for PostgreSQL; SQLite is built in
+
+# ---- auth -----------------------------------------------------------------
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1                    # pinned: passlib 1.7.4 breaks on bcrypt>=4.1
+
+# ---- classic ML / data ----------------------------------------------------
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.0
+scipy==1.14.1
+joblib==1.4.2
+networkx==3.4.2
+lightgbm==4.5.0
+
+# ---- HTTP / ingestion -----------------------------------------------------
+httpx==0.28.1
+
+# ---- plotting for the report ---------------------------------------------
+matplotlib==3.10.0
+
+# ---- testing --------------------------------------------------------------
+pytest==8.3.4
+pytest-timeout==2.3.1

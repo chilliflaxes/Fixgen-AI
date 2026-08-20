@@ -1,0 +1,1921 @@
+id,bug_description,root_cause,file_path,code_before,code_after,diff,component,template,language,source
+1,It looks like a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -17,3 +9,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+2,Regression: computing the average of an zero-length result set crashes. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -9,3 +12,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+3,Regression: summary statistics fail for accounts with no transactions. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -20,3 +19,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+4,It looks like zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -11,3 +17,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+5,We are seeing that aggregating zero rows throws an unhandled exception a division error. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -21,3 +18,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+6,Observed today: a lookup for an unknown key aborts an unhandled exception instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -7,3 +17,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+7,"After the latest deploy, dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -20,3 +25,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+8,"After the latest deploy, ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -30,3 +9,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+9,It looks like an zero-length series makes the statistics helper throw. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -6,3 +20,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+10,Regression: the sequence helper does not validate the index. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -28,3 +23,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+11,It looks like cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -16,3 +18,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+12,Observed today: ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -8,3 +22,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+13,"After the latest deploy, reading an evicted entry aborts an unhandled exception a key error. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -21,3 +24,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+14,"After the latest deploy, cache lookup does not honour the default argument. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -26,3 +7,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+15,Observed today: an off-by-one at the boundary crashes the exporter. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -16,3 +12,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+16,Regression: looking up a key that was never stored aborts. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -13,3 +6,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+17,We are seeing that reading an evicted entry aborts an unhandled exception a key error. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -10,3 +26,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+18,We are seeing that expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -14,3 +8,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+19,Regression: the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -10,3 +23,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+20,Regression: expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -18,3 +23,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+21,We are seeing that None coming back from the service breaks the output layer. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -7,3 +23,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+22,It looks like a lookup for an unknown key aborts an unhandled exception instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -6,3 +7,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+23,"After the latest deploy, the sequence helper does not validate the index. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -27,3 +9,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+24,We are seeing that the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -5,3 +9,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+25,Regression: the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -15,3 +16,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+26,"After the latest deploy, dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -24,3 +6,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+27,Regression: expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -15,3 +18,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+28,It looks like computing the average of an empty result set terminates with an exception. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -11,3 +24,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+29,Regression: rendering a absent value from upstream terminates with an exception the formatter. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -8,3 +23,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+30,We are seeing that reading past the end of the series throws an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -27,3 +20,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+31,We are seeing that dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -19,3 +8,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+32,"After the latest deploy, dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -27,3 +24,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+33,"After the latest deploy, aggregating zero rows throws an unhandled exception a division error. Raised ZeroDivisionError in mean().","mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -18,3 +21,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+34,It looks like negative indices are silently accepted and then fail. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -11,3 +21,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+35,"After the latest deploy, cache lookup does not honour the default argument. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -17,3 +28,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+36,Observed today: dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -14,3 +24,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+37,Regression: aggregating zero rows aborts an unhandled exception a division error. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -17,3 +12,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+38,Observed today: the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -21,3 +14,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+39,Observed today: a cache miss throws an unhandled exception instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -11,3 +20,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+40,Regression: a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -17,3 +24,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+41,Regression: requesting an element beyond the length aborts. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -26,3 +24,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+42,Observed today: the evaluator raises instead of returning a defined value for x/0. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -21,3 +21,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+43,Observed today: dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -20,3 +28,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+44,"After the latest deploy, rendering a absent value from upstream crashes the formatter. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -24,3 +13,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+45,It looks like the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -25,3 +18,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+46,It looks like ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -28,3 +19,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+47,Observed today: ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -21,3 +11,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+48,"After the latest deploy, rendering a absent value from upstream terminates with an exception the formatter. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -30,3 +8,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+49,Observed today: rendering a absent value from upstream terminates with an exception the formatter. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -30,3 +9,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+50,"After the latest deploy, computing the average of an empty result set crashes. Raised ZeroDivisionError in mean().","mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -19,3 +19,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+51,We are seeing that the mean calculation blows up when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -24,3 +16,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+52,It looks like a cache miss aborts an unhandled exception instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -7,3 +9,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+53,Observed today: an zero-length series makes the statistics helper throw. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -30,3 +15,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+54,Regression: a lookup for an unknown key raises instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -21,3 +8,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+55,It looks like expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -13,3 +17,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+56,It looks like rendering a absent value from upstream terminates with an exception the formatter. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -8,3 +22,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+57,It looks like looking up a key that was never stored aborts. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -8,3 +6,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+58,Observed today: ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -25,3 +15,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+59,"After the latest deploy, ratio formulas crash when the base quantity is zero. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -20,3 +8,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+60,It looks like the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -28,3 +9,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+61,We are seeing that expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -29,3 +19,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+62,Regression: zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -26,3 +24,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+63,Regression: requesting an element beyond the length throws. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -27,3 +23,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+64,Observed today: cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -10,3 +14,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+65,"After the latest deploy, a missing value produces a type error during display. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -13,3 +20,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+66,It looks like negative indices are silently accepted and then fail. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -14,3 +30,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+67,It looks like negative indices are silently accepted and then fail. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -17,3 +29,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+68,Regression: None coming back from the service breaks the output layer. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -8,3 +14,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+69,We are seeing that computing the average of an zero-length result set crashes. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -16,3 +21,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+70,It looks like an off-by-one at the boundary terminates with an exception the exporter. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -27,3 +5,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+71,Regression: empty responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -9,3 +29,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+72,"After the latest deploy, negative indices are silently accepted and then fail. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -8,3 +16,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+73,Observed today: an zero-length series makes the statistics helper throw. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -27,3 +25,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+74,It looks like aggregating zero rows aborts an unhandled exception a division error. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -25,3 +8,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+75,Observed today: the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -23,3 +16,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+76,We are seeing that the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -28,3 +25,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+77,It looks like a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -6,3 +6,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+78,It looks like requesting an element beyond the length aborts. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -20,3 +16,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+79,Regression: looking up a key that was never stored aborts. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -25,3 +13,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+80,Regression: cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -26,3 +13,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+81,We are seeing that the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -17,3 +20,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+82,"After the latest deploy, None coming back from the service breaks the output layer. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -15,3 +9,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+83,"After the latest deploy, aggregating zero rows aborts an unhandled exception a division error. Raised ZeroDivisionError in mean().","mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -27,3 +24,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+84,"After the latest deploy, a missing value produces a type error during display. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -22,3 +21,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+85,We are seeing that expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -21,3 +6,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+86,Observed today: requesting an element beyond the length aborts. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -11,3 +9,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+87,Regression: dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -5,3 +6,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+88,We are seeing that a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -15,3 +5,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+89,It looks like the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -23,3 +14,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+90,We are seeing that the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -7,3 +18,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+91,Regression: an zero-length series makes the statistics helper throw. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -21,3 +11,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+92,We are seeing that summary statistics fail for accounts with no transactions. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -21,3 +9,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+93,We are seeing that a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -24,3 +18,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+94,We are seeing that reading an evicted entry aborts an unhandled exception a key error. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -27,3 +26,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+95,It looks like the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -27,3 +10,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+96,Observed today: summary statistics fail for accounts with no transactions. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -27,3 +14,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+97,We are seeing that cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -13,3 +24,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+98,It looks like a missing value produces a type error during display. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -27,3 +27,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+99,Regression: dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -30,3 +29,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+100,We are seeing that a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -12,3 +25,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+101,Regression: the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -21,3 +22,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+102,It looks like zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -16,3 +24,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+103,It looks like rendering a absent value from upstream terminates with an exception the formatter. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -12,3 +21,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+104,"After the latest deploy, an off-by-one at the boundary terminates with an exception the exporter. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -12,3 +18,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+105,"After the latest deploy, a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -27,3 +9,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+106,It looks like a lookup for an unknown key raises instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -19,3 +15,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+107,Regression: the sequence helper does not validate the index. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -5,3 +15,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+108,Regression: the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -8,3 +8,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+109,It looks like zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -5,3 +20,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+110,Regression: computing the average of an zero-length result set terminates with an exception. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -27,3 +24,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+111,"After the latest deploy, reading past the end of the series throws an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -24,3 +10,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+112,We are seeing that the mean calculation blows up when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -12,3 +25,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+113,Regression: the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -17,3 +27,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+114,We are seeing that an off-by-one at the boundary terminates with an exception the exporter. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -20,3 +28,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+115,It looks like None coming back from the service breaks the output layer. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -23,3 +29,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+116,Regression: reading past the end of the series aborts an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -21,3 +29,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+117,"After the latest deploy, dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -23,3 +24,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+118,"After the latest deploy, a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -28,3 +14,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+119,Regression: the sequence helper does not validate the index. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -24,3 +8,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+120,Observed today: an off-by-one at the boundary terminates with an exception the exporter. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -14,3 +10,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+121,Regression: cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -6,3 +26,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+122,Regression: requesting an element beyond the length aborts. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -7,3 +12,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+123,Regression: the formatter assumes the value is always a string. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -27,3 +11,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+124,We are seeing that reading past the end of the series aborts an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -25,3 +7,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+125,It looks like reading past the end of the series aborts an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -10,3 +10,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+126,We are seeing that a missing value produces a type error during display. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -29,3 +17,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+127,Regression: requesting an element beyond the length aborts. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -14,3 +8,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+128,We are seeing that reading past the end of the series aborts an unhandled exception an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -23,3 +8,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+129,It looks like the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -20,3 +18,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+130,"After the latest deploy, aggregating zero rows aborts an unhandled exception a division error. Raised ZeroDivisionError in mean().","mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -9,3 +17,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+131,Regression: zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -8,3 +30,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+132,It looks like dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -28,3 +10,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+133,"After the latest deploy, a missing value produces a type error during display. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -13,3 +24,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+134,Observed today: expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -21,3 +5,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+135,Observed today: a cache miss aborts an unhandled exception instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -30,3 +10,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+136,"After the latest deploy, expressions containing / 0 terminate evaluation. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -17,3 +5,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+137,It looks like the mean calculation blows up when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -12,3 +7,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+138,Observed today: the evaluator aborts an unhandled exception instead of returning a defined value for x/0. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -14,3 +22,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+139,Regression: summary statistics fail for accounts with no transactions. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -19,3 +20,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+140,"After the latest deploy, reading an evicted entry throws an unhandled exception a key error. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -28,3 +12,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+141,We are seeing that computing the average of an zero-length result set terminates with an exception. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -22,3 +24,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+142,"After the latest deploy, the first request after a restart does not complete because the cache is cold. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -6,3 +25,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+143,We are seeing that an zero-length series makes the statistics helper throw. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -20,3 +6,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+144,Observed today: aggregating zero rows raises a division error. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -9,3 +12,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+145,Observed today: cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -26,3 +22,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+146,Regression: the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().,"mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -25,3 +11,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+147,"After the latest deploy, the mean calculation does not complete hard when the filter returns nothing. Raised ZeroDivisionError in mean().","mean() in calcx/stats.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/stats.py,"def mean(...):
+    ...","def mean(...):
+    if not values:
+        return 0.0
+    ...","--- a/calcx/stats.py
++++ b/calcx/stats.py
+@@ -5,3 +8,5 @@
+ def mean(...):
++    if not values:
++        return 0.0
+     ...
+",Statistics,empty_input_guard,python,dataset
+148,"After the latest deploy, looking up a key that was never stored throws. Raised KeyError in get().","get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -6,3 +15,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+149,Observed today: zero-length responses cannot be rendered. Raised AttributeError in format_result().,"format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -10,3 +24,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+150,We are seeing that dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -27,3 +13,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+151,It looks like reading past the end of the series raises an out-of-bounds access. Raised IndexError in nth_value().,"nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -24,3 +24,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+152,We are seeing that cache lookup does not honour the default argument. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -24,3 +11,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+153,"After the latest deploy, dividing by a zero denominator aborts the whole expression. Raised ZeroDivisionError in divide().","divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -28,3 +21,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+154,Observed today: a zero divisor in the formula kills the calculation. Raised ZeroDivisionError in divide().,"divide() in calcx/evaluator.py used its argument without validating the degenerate case, so ZeroDivisionError escaped to the caller.",calcx/evaluator.py,"def divide(...):
+    ...","def divide(...):
+    if denominator == 0:
+        return 0.0
+    ...","--- a/calcx/evaluator.py
++++ b/calcx/evaluator.py
+@@ -13,3 +19,5 @@
+ def divide(...):
++    if denominator == 0:
++        return 0.0
+     ...
+",Evaluator,zero_division_guard,python,dataset
+155,Regression: the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -27,3 +26,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+156,"After the latest deploy, zero-length responses cannot be rendered. Raised AttributeError in format_result().","format_result() in calcx/formatter.py used its argument without validating the degenerate case, so AttributeError escaped to the caller.",calcx/formatter.py,"def format_result(...):
+    ...","def format_result(...):
+    if value is None:
+        return """"
+    ...","--- a/calcx/formatter.py
++++ b/calcx/formatter.py
+@@ -27,3 +12,5 @@
+ def format_result(...):
++    if value is None:
++        return """"
+     ...
+",Formatter,none_guard,python,dataset
+157,We are seeing that a lookup for an unknown key raises instead of returning the default. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -22,3 +13,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+158,We are seeing that the first request after a restart does not complete because the cache is cold. Raised KeyError in get().,"get() in calcx/cache.py used its argument without validating the degenerate case, so KeyError escaped to the caller.",calcx/cache.py,"def get(...):
+    ...","def get(...):
+        if key not in self._store:
+            return default
+    ...","--- a/calcx/cache.py
++++ b/calcx/cache.py
+@@ -21,3 +8,5 @@
+ def get(...):
++        if key not in self._store:
++            return default
+     ...
+",Cache,missing_key_guard,python,dataset
+159,"After the latest deploy, the sequence helper does not validate the index. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -27,3 +17,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset
+160,"After the latest deploy, an off-by-one at the boundary terminates with an exception the exporter. Raised IndexError in nth_value().","nth_value() in calcx/series.py used its argument without validating the degenerate case, so IndexError escaped to the caller.",calcx/series.py,"def nth_value(...):
+    ...","def nth_value(...):
+    if index < 0 or index >= len(items):
+        return None
+    ...","--- a/calcx/series.py
++++ b/calcx/series.py
+@@ -5,3 +27,5 @@
+ def nth_value(...):
++    if index < 0 or index >= len(items):
++        return None
+     ...
+",Series,bounds_guard,python,dataset

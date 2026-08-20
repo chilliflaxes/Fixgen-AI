@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer components {
+  /* The provenance strip: every machine-produced statement on screen carries
+     one of these, naming what produced it and how sure it is. It is the
+     interface expression of the project's core claim — auditability. */
+  .provenance {
+    @apply font-mono text-2xs uppercase tracking-wider text-ink-muted;
+  }
+  .panel {
+    @apply bg-paper-raised border border-rule rounded-lg shadow-panel;
+  }
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-ink-soft; }
+  .btn-accept  { @apply btn bg-verdict-passSoft text-verdict-pass hover:bg-verdict-pass hover:text-white; }
+  .btn-reject  { @apply btn bg-verdict-failSoft text-verdict-fail hover:bg-verdict-fail hover:text-white; }
+  .btn-quiet   { @apply btn border border-rule bg-paper-raised text-ink hover:bg-paper-sunk; }
+  .field {
+    @apply w-full rounded-md border border-rule bg-paper-raised px-3 py-2 text-sm
+           placeholder:text-ink-muted/60;
+  }
+  .label { @apply block text-2xs font-mono uppercase tracking-wider text-ink-muted mb-1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
